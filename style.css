@@ -1,0 +1,233 @@
+/* Reset dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navigasi */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0077b6; /* Warna biru laut */
+    padding: 1rem 5%;
+    color: white;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #90e0ef;
+}
+
+.hero {
+    /* Menggunakan gambar dari folder lokal */
+    background: linear-gradient(rgba(54, 112, 229, 0.737), rgba(48, 115, 232, 0.233)), url('img/foto1.jpg') center/cover;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #ffb703; /* Warna aksen kuning pasir */
+    color: #023047;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #fb8500;
+    transform: translateY(-2px);
+}
+
+
+/* Pengaturan Card */
+.card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    width: 320px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-bottom: 4px solid #0077b6;
+    overflow: hidden; 
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* Bagian Destinasi */
+.destinations {
+    padding: 80px 5%;
+    text-align: center;
+    background-color: #f8f9fa;
+}
+
+.destinations h2 {
+    margin-bottom: 50px;
+    color: #023047;
+    font-size: 2.2rem;
+}
+
+/* WADAH KARTU */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* PENGATURAN KARTU */
+.card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    width: 320px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-bottom: 4px solid #0077b6;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card h3 {
+    color: #0077b6;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Bagian Galeri */
+.gallery {
+    padding: 80px 5%;
+    text-align: center;
+    background-color: white; /* Latar putih agar kontras dengan bagian destinasi yang abu-abu */
+}
+
+.gallery h2 {
+    margin-bottom: 50px;
+    color: #023047;
+    font-size: 2.2rem;
+}
+
+/* Menggunakan CSS Grid agar foto tersusun rapi seperti ubin */
+.gallery-grid {
+    display: grid;
+    /* Ini akan membuat kolom otomatis menyesuaikan lebar layar */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Wadah untuk masing-masing foto dan caption */
+.gallery-item {
+    position: relative; /* Penting agar caption bisa menimpa foto */
+    margin: 0; /* Menghilangkan jarak bawaan dari tag figure */
+    overflow: hidden; /* Menyembunyikan caption yang tergeser ke bawah */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease; /* Animasi halus untuk foto */
+}
+
+/* Efek zoom pada foto saat disentuh mouse */
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Pengaturan Teks Keterangan (Caption) */
+.gallery-item figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(2, 48, 71, 0.85); /* Warna latar biru gelap sedikit transparan */
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 500;
+    
+    /* Membuat efek caption tersembunyi di bawah lalu muncul ke atas */
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+}
+
+/* Memunculkan caption saat container disentuh mouse */
+.gallery-item:hover figcaption {
+    transform: translateY(0);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #023047;
+    color: #caf0f8;
+}
